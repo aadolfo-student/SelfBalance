@@ -1,6 +1,8 @@
 #include <Arduino.h>
+#include <Adafruit_MPU6050.h>
 
 #include "roda_lib.h"
+#include "rotacao.h"
 
 constexpr int ENABLE_A = 18;
 constexpr int ENABLE_B = 19;
@@ -16,6 +18,8 @@ struct Rodas {
 };
 
 Rodas rodas;
+
+Adafruit_MPU6050 mpu;
 
 Rodas rodas_criar(
   const int PIN_LEFT_ENABLE,
@@ -51,7 +55,18 @@ void rodas_andar(Rodas rodas, float valor) {
   roda_girar(rodas.dir, valor);
 }
 
+float funcao_giro() {
+  static float valor, step;
+
+  if (valor == 1) {
+    step = -0.1;
+  } else if(valor == -1) {
+    []
+  }
+}
+
 void setup() {
+  Serial.begin(115200);
   pinMode(ENABLE_A, OUTPUT);
   pinMode(ENABLE_B, OUTPUT);
 
@@ -71,8 +86,16 @@ void setup() {
     MOTOR_IN3,
     MOTOR_IN4
   );
+
+  rodas_ativar(rodas);
+
+  configurarGiroscopio(mpu);
 }
 
 void loop() {
+  Vetor v = calcularVetor(0);
 
+  Serial.printf("{X: %f, Y: %f}", v.x, v.y);
+
+  andar_rodas(rodas,);
 }

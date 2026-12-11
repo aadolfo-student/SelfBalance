@@ -10,8 +10,7 @@ struct Roda {
 Roda roda_iniciar(
   const int ENABLE,
   const int INPUT1,
-  const int INPUT2,
-  bool* error
+  const int INPUT2
 );
 bool roda_ativada(Roda roda);
 void roda_ativar(Roda roda);

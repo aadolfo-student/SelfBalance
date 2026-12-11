@@ -1,3 +1,4 @@
+#include "rotacao.h"
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
@@ -16,16 +17,6 @@ Além disso: pitch é a rotação do eixo y, roll é a rotação do eixo x, e ya
 
 =============================================================
 */
-
-/*
-
-Até o momento, acreditamos ser mais fácil obter um vetor que indica a "força" existente sobre o pêndulo
-
-Isso pode mudar posteriormente, mas por hora, entenda que os valores x e y são as coordenadas do vetor da força
-*/
-typedef struct vetor {
-  float x, y; // fora desse módulo, não precisamos nos preocupar com o eixo z
-} Vetor;
 
 static sensors_event_t acc, gyro; // respectivamente: a aceleracao e a velocidade angular
 static Adafruit_Sensor *acelerometro, *giroscopio; // definimos os sensores que vamos usar

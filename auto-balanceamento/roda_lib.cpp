@@ -5,8 +5,7 @@
 Roda roda_iniciar(
   const int ENABLE,
   const int INPUT1,
-  const int INPUT2,
-  bool* error
+  const int INPUT2
 ) {
   pinMode(ENABLE, OUTPUT);
   pinMode(INPUT1, OUTPUT);
