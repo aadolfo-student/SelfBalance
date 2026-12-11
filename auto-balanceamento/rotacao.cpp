@@ -1,6 +1,4 @@
 #include "rotacao.h"
-#include <Adafruit_MPU6050.h>
-#include <Adafruit_Sensor.h>
 #include <Wire.h>
 #include <math.h>
 #define TAXA_ATUALIZACAO 100 // taxa de atualização dos sensores

@@ -2,9 +2,9 @@
 #define RODA_LIB_H
 
 struct Roda {
-  const int ENABLE;
-  const int INPUT1;
-  const int INPUT2;
+  int ENABLE;
+  int INPUT1;
+  int INPUT2;
 };
 
 Roda roda_iniciar(
